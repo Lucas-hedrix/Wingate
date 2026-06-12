@@ -1,7 +1,7 @@
 import React from 'react';
-import { Bell, User } from 'lucide-react';
+import { Bell, User, Menu } from 'lucide-react';
 
-const Header = ({ userName, title }) => {
+const Header = ({ userName, title, onMenuClick }) => {
   return (
     <div style={{
       height: '80px',
@@ -16,7 +16,25 @@ const Header = ({ userName, title }) => {
       top: 0,
       zIndex: 10
     }}>
-      <h2 style={{ fontSize: '1.5rem', fontWeight: 600 }}>{title}</h2>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <button 
+          className="mobile-only"
+          onClick={onMenuClick}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            color: 'var(--text-color)',
+            display: 'none', // Overridden by .mobile-only
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '8px',
+            marginLeft: '-16px'
+          }}
+        >
+          <Menu size={24} />
+        </button>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 600 }}>{title}</h2>
+      </div>
       
       <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
         <button style={{ 

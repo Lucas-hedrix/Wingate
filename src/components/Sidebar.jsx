@@ -1,30 +1,44 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { LogOut, X } from 'lucide-react';
 import wingateLogo from '../assets/wingate.png';
 
-const Sidebar = ({ links, userRole }) => {
+const Sidebar = ({ links, userRole, isOpen, onClose }) => {
   const location = useLocation();
 
   return (
-    <div style={{
-      width: '280px',
-      height: '100vh',
-      position: 'fixed',
-      left: 0,
-      top: 0,
-      background: 'rgba(15, 23, 42, 0.7)',
-      backdropFilter: 'blur(16px)',
-      borderRight: '1px solid rgba(255,255,255,0.05)',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '24px 0'
-    }}>
-      <div style={{ padding: '0 24px', marginBottom: '40px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <img src={wingateLogo} alt="Wingate Logo" style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '50%', background: 'white' }} onError={(e) => { e.target.style.display = 'none' }} />
-        <div>
-          <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--color-slate-100)', textTransform: 'capitalize' }}>{userRole} Portal</span>
+    <div 
+      className={`sidebar-drawer ${isOpen ? 'open' : ''}`}
+      style={{
+        width: '280px',
+        height: '100vh',
+        position: 'fixed',
+        left: 0,
+        top: 0,
+        background: 'rgba(15, 23, 42, 0.7)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderRight: '1px solid rgba(255,255,255,0.05)',
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '24px 0',
+        zIndex: 50
+      }}
+    >
+      <div style={{ padding: '0 24px', marginBottom: '40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img src={wingateLogo} alt="Wingate Logo" style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '50%', background: 'white' }} onError={(e) => { e.target.style.display = 'none' }} />
+          <div>
+            <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--color-slate-100)', textTransform: 'capitalize' }}>{userRole} Portal</span>
+          </div>
         </div>
+        <button 
+          className="mobile-only" 
+          onClick={onClose}
+          style={{ background: 'transparent', border: 'none', color: 'white', display: 'none' }}
+        >
+          <X size={24} />
+        </button>
       </div>
 
       <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', padding: '0 16px' }}>

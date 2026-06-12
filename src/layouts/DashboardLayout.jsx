@@ -1,17 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Header from '../components/Header';
 
 const DashboardLayout = ({ links, userRole, userName, pageTitle }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <Sidebar links={links} userRole={userRole} />
+    <div style={{ display: 'flex', minHeight: '100vh', position: 'relative' }}>
+      {/* Mobile Overlay */}
+      <div 
+        className={`sidebar-overlay ${isMobileMenuOpen ? 'open' : ''}`}
+        onClick={() => setIsMobileMenuOpen(false)}
+      />
+
+      <Sidebar 
+        links={links} 
+        userRole={userRole} 
+        isOpen={isMobileMenuOpen} 
+        onClose={() => setIsMobileMenuOpen(false)} 
+      />
       
-      <div style={{ flex: 1, marginLeft: '280px', display: 'flex', flexDirection: 'column' }}>
-        <Header userName={userName} title={pageTitle} />
+      <div className="dashboard-main" style={{ flex: 1, marginLeft: '280px', display: 'flex', flexDirection: 'column', transition: 'margin 0.3s' }}>
+        <Header 
+          userName={userName} 
+          title={pageTitle} 
+          onMenuClick={() => setIsMobileMenuOpen(true)} 
+        />
         
-        <main style={{ padding: '40px', flex: 1, overflowY: 'auto' }}>
+        <main className="dashboard-content" style={{ padding: '40px', flex: 1, overflowY: 'auto' }}>
           <div className="animate-fade-in">
             <Outlet />
           </div>

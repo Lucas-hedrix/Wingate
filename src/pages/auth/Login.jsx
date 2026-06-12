@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useToast } from '../../contexts/ToastContext';
 import GlassCard from '../../components/GlassCard';
 import GlassInput from '../../components/GlassInput';
 import GlassButton from '../../components/GlassButton';
-import { LogIn} from 'lucide-react';
-import { mockUsers } from '../../utils/mockData';
+import { LogIn } from 'lucide-react';
+import { getUserByCredentials, setSessionUser } from '../../utils/dataStore';
 import wingateLogo from '../../assets/wingate.png';
 import bg1 from '../../assets/bg1.jpg';
 import bg2 from '../../assets/bg2.jpg';
@@ -40,13 +40,13 @@ const Login = () => {
       return;
     }
     
-    // Check credentials against mock data
-    const mockUser = mockUsers[role];
-    if (mockUser && userId.toUpperCase() === mockUser.id && password === mockUser.password) {
+    const user = getUserByCredentials(userId.toUpperCase(), password, role);
+    if (user) {
+      setSessionUser(user);
       addToast(`Logged in successfully as ${role}`, 'success');
       navigate(`/${role}`);
     } else {
-      addToast('Invalid User ID or Password', 'error');
+      addToast('Invalid User ID or Password for the selected role', 'error');
     }
   };
 
@@ -66,7 +66,6 @@ const Login = () => {
         const isCurrent = bgIndices.current === idx;
         const isPrev = bgIndices.prev === idx;
         
-        // isCurrent fades in over 2s. isPrev stays solid underneath. others are hidden.
         return (
           <div
             key={idx}
@@ -87,7 +86,6 @@ const Login = () => {
         );
       })}
       
-
       <GlassCard className="animate-fade-in" style={{ 
         width: '100%', 
         maxWidth: '450px', 
@@ -145,8 +143,9 @@ const Login = () => {
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '24px' }}>
-            <a href="/reset-password" style={{ fontSize: '0.85rem' }}>Forgot password?</a>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px', fontSize: '0.85rem' }}>
+            <span>Don't have an account? <Link to="/signup" style={{ color: 'var(--color-teal-light)' }}>Sign Up</Link></span>
+            <Link to="/reset-password">Forgot password?</Link>
           </div>
 
           <GlassButton 
